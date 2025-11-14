@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z3 — Early Access | Next-Gen Social Platform</title>
+    <meta name="description" content="Join Z3 early access - A next-generation social platform focused on privacy and meaningful connections.">
+    <meta property="og:title" content="Z3 — Early Access | Next-Gen Social Platform">
+    <meta property="og:description" content="Join Z3 early access - A privacy-first social platform for meaningful connections.">
+    <meta property="og:image" content="https://joinz3.netlify.app/og-image.jpg">
+    <meta property="og:url" content="https://joinz3.netlify.app">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0057ff;
+            --primary-dark: #0041c8;
+            --primary-light: #eef4ff;
+            --bg: #f5f7ff;
+            --card-bg: #ffffff;
+            --text: #111;
+            --muted: #555;
+            --success: #00a86b;
+            --error: #ff3b30;
+            --warning: #ff9500;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 87, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 87, 255, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 480px;
+            width: 100%;
+            padding: 40px 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), #00c6ff);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary), #00c6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .tagline {
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            background: var(--primary-light);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+        }
+
+        .live-counter {
+            background: linear-gradient(135deg, var(--primary-light), #e8f5e8);
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 28px;
+            color: var(--primary);
+            font-weight: 600;
+            gap: 10px;
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        .counter-number {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            transition: all 0.3s ease;
+        }
+
+        .counter-increasing {
+            animation: countUp 0.6s ease-out;
+            color: var(--success);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        form {
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        input {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1.5px solid #e1e5ee;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            background: #fafbff;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.1);
+        }
+
+        input.error {
+            border-color: var(--error);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 87, 255, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .share-btn {
+            width: auto;
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .share-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 87, 255, 0.2);
+        }
+
+        .privacy {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(0, 168, 107, 0.1);
+            color: var(--success);
+            border-radius: 12px;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .user-status {
+            background: var(--primary-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .user-status h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .status-badge {
+            background: var(--success);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .share-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0, 87, 255, 0.1);
+        }
+
+        .share-section p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        .share-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .share-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .share-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .share-icon.loading {
+            pointer-events: none;
+        }
+
+        .share-icon.loading::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--error);
+        }
+
+        footer {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            color: var(--muted);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes countUp {
+            0% { transform: scale(1); color: var(--primary-dark); }
+            50% { transform: scale(1.3); color: var(--success); }
+            100% { transform: scale(1); color: var(--primary-dark); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .features {
+                gap: 10px;
+            }
+            
+            .feature {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            
+            footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .share-icons {
+                gap: 8px;
+            }
+            
+            .share-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="logo" aria-label="Z3 Logo">Z3</div>
+    <h1>Join Z3 Early Access</h1>
+    <p class="tagline">A next-generation social platform focused on privacy and meaningful connections.</p>
+
+    <div class="features">
+        <div class="feature">
+            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+            <span>Privacy First</span>
+        </div>
+        <div class="feature">
+            <i class="fas fa-bolt" aria-hidden="true"></i>
+            <span>Lightning Fast</span>
+        </div>
+        <div class="feature">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span>Real Connections</span>
+        </div>
+    </div>
+
+    <!-- LIVE COUNTER - Global with Firebase -->
+    <div class="live-counter">
+        <div class="live-dot" aria-hidden="true"></div>
+        <div class="counter-badge">LIVE</div>
+        <span><span class="counter-number" id="counterNumber">0</span> people waiting for access</span>
+    </div>
+
+    <!-- FORMSPREE ENDPOINT -->
+    <form id="z3Form" action="https://formspree.io/f/mkgkoyyk" method="POST">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            <div class="error-message" id="nameError">Please enter your name</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Your Email <span style="color: var(--error)">*</span></label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            <div class="error-message" id="emailError">Please enter a valid email address</div>
+        </div>
+        
+        <button type="submit" id="submitBtn">
+            <span id="btnText">Join Waitlist</span>
+            <div class="loading" id="btnLoading" aria-hidden="true"></div>
+        </button>
+    </form>
+
+    <div class="success-message" id="successMsg">
+        <i class="fas fa-check-circle" aria-hidden="true"></i> 
+        <div>Welcome <span id="userName">User</span>!</div>
+        <div>You are person #<span id="userPosition">1</span> on our waitlist</div>
+        <div style="font-size: 0.9rem; margin-top: 8px; opacity: 0.8;">We'll email you when Z3 is ready</div>
+        
+        <!-- Share Button in Success Message -->
+        <button class="share-btn" onclick="shareWaitlist()">
+            <i class="fas fa-share-alt" aria-hidden="true"></i>
+            Share with Friends
+        </button>
+    </div>
+
+    <!-- User Status Section -->
+    <div class="user-status" id="userStatus" style="display: none;">
+        <h4><i class="fas fa-user-check" aria-hidden="true"></i> You're on the List!</h4>
+        <div class="status-badge">Waitlist Position: #<span id="userWaitlistPosition">1</span></div>
+        <p style="margin-top: 10px; font-size: 0.85rem;">Thank you for joining the Z3 waitlist</p>
+        
+        <!-- Share Section -->
+        <div class="share-section">
+            <p><i class="fas fa-rocket" aria-hidden="true"></i> Share with friends to move up faster!</p>
+            <div class="share-icons">
+                <!-- SHARE LINKS -->
+                <a href="#" class="share-icon" onclick="shareOnWhatsApp(event)" aria-label="Share on WhatsApp">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="share-icon" onclick="shareOnTelegram(event)" aria-label="Share on Telegram">
+                    <i class="fab fa-telegram" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="share-icon" onclick="shareOnTwitter(event)" aria-label="Share on Twitter">
+                    <i class="fab fa-twitter" aria-hidden="true"></i>
+                </a>
+                <a href="#" class="share-icon" onclick="copyShareLink(event)" aria-label="Copy share link">
+                    <i class="fas fa-link" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <p class="privacy">
+        <i class="fas fa-lock" aria-hidden="true"></i> We respect your privacy. No spam, ever.
+    </p>
+
+    <footer>
+        <div>© 2025 Zentro • All rights reserved</div>
+        <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<script>
+    // ==================== FIREBASE CONFIG ====================
+    const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyAeYAnvLXJiIg7Sfp3-QQXaEJ3-8TmATos",
+        authDomain: "z3-waitlist.firebaseapp.com",
+        projectId: "z3-waitlist",
+        storageBucket: "z3-waitlist.firebasestorage.app",
+        messagingSenderId: "868099161440",
+        appId: "1:868099161440:web:97876c481e109d94f6b205",
+        databaseURL: "https://z3-waitlist-default-rtdb.firebaseio.com/"
+    };
+
+    const WEBSITE_URL = "https://joinz3.netlify.app";
+    
+    const form = document.getElementById("z3Form");
+    const nameInput = document.getElementById("name");
+    const nameError = document.getElementById("nameError");
+    const emailInput = document.getElementById("email");
+    const emailError = document.getElementById("emailError");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const btnLoading = document.getElementById("btnLoading");
+    const successMsg = document.getElementById("successMsg");
+    const counterNumber = document.getElementById("counterNumber");
+    const userPosition = document.getElementById("userPosition");
+    const userName = document.getElementById("userName");
+    const userStatus = document.getElementById("userStatus");
+    const userWaitlistPosition = document.getElementById("userWaitlistPosition");
+    const toast = document.getElementById("toast");
+
+    let currentCount = 0;
+
+    // ==================== FIREBASE FUNCTIONS ====================
+    async function getGlobalCount() {
+        try {
+            const response = await fetch(`${FIREBASE_CONFIG.databaseURL}/count.json`);
+            const data = await response.json();
+            
+            // FIX: Properly handle the response
+            if (data === null || data === undefined) {
+                return 0;
+            }
+            
+            // Convert to number
+            return Number(data) || 0;
+        } catch (error) {
+            console.error("Error fetching count:", error);
+            return 0;
+        }
+    }
+
+    async function incrementGlobalCount() {
+        try {
+            const currentCount = await getGlobalCount();
+            const newCount = currentCount + 1;
+            
+            const response = await fetch(`${FIREBASE_CONFIG.databaseURL}/count.json`, {
+                method: 'PUT',
+                body: JSON.stringify(newCount),
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            return newCount;
+        } catch (error) {
+            console.error("Error updating count:", error);
+            return currentCount + 1;
+        }
+    }
+
+    // ==================== TOAST NOTIFICATION ====================
+    function showToast(message, type = 'default') {
+        toast.textContent = message;
+        toast.className = 'toast';
+        toast.classList.add(type, 'show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // ==================== SHARE FUNCTIONS ====================
+    function shareOnWhatsApp(e) {
+        if (e) e.preventDefault();
+        
+        const shareIcon = e ? e.currentTarget : null;
+        if (shareIcon) shareIcon.classList.add('loading');
+        
+        const text = "Join me on Z3 waitlist! 🚀 A privacy-focused social platform is coming soon. Be among the first to get access! ";
+        window.open(`https://wa.me/?text=${encodeURIComponent(text + WEBSITE_URL)}`, '_blank');
+        
+        setTimeout(() => {
+            if (shareIcon) shareIcon.classList.remove('loading');
+        }, 1000);
+    }
+
+    function shareOnTelegram(e) {
+        if (e) e.preventDefault();
+        
+        const shareIcon = e ? e.currentTarget : null;
+        if (shareIcon) shareIcon.classList.add('loading');
+        
+        const text = "Join me on Z3 waitlist! 🚀 A privacy-focused social platform is coming soon. Be among the first to get access! ";
+        window.open(`https://t.me/share/url?url=${encodeURIComponent(WEBSITE_URL)}&text=${encodeURIComponent(text)}`, '_blank');
+        
+        setTimeout(() => {
+            if (shareIcon) shareIcon.classList.remove('loading');
+        }, 1000);
+    }
+
+    function shareOnTwitter(e) {
+        if (e) e.preventDefault();
+        
+        const shareIcon = e ? e.currentTarget : null;
+        if (shareIcon) shareIcon.classList.add('loading');
+        
+        const text = "Join me on Z3 waitlist! 🚀 A privacy-focused social platform is coming soon.";
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(WEBSITE_URL)}`, '_blank');
+        
+        setTimeout(() => {
+            if (shareIcon) shareIcon.classList.remove('loading');
+        }, 1000);
+    }
+
+    function copyShareLink(e) {
+        if (e) e.preventDefault();
+        
+        const shareIcon = e ? e.currentTarget : null;
+        if (shareIcon) shareIcon.classList.add('loading');
+        
+        navigator.clipboard.writeText(WEBSITE_URL).then(() => {
+            showToast('Link copied to clipboard! ', 'success');
+        }).catch(() => {
+            const tempInput = document.createElement('input');
+            tempInput.value = WEBSITE_URL;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Link copied to clipboard! ', 'success');
+        }).finally(() => {
+            setTimeout(() => {
+                if (shareIcon) shareIcon.classList.remove('loading');
+            }, 1000);
+        });
+    }
+
+    function shareWaitlist() {
+        const shareText = "Join me on Z3 waitlist! 🚀 A privacy-focused social platform is coming soon. Be among the first to get access!";
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Join Z3 Waitlist',
+                text: shareText,
+                url: WEBSITE_URL
+            }).catch(() => {
+                copyShareLink();
+            });
+        } else {
+            copyShareLink();
+        }
+    }
+
+    // ==================== CORE FUNCTIONALITY ====================
+    function hasUserJoined() {
+        return localStorage.getItem('z3_user_joined') === 'true';
+    }
+
+    function getUserData() {
+        return JSON.parse(localStorage.getItem('z3_user_data') || '{}');
+    }
+
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    function isValidName(name) {
+        return name.trim().length > 0;
+    }
+
+    function showAlreadyJoined() {
+        const userData = getUserData();
+        form.style.display = 'none';
+        userStatus.style.display = 'block';
+        userWaitlistPosition.textContent = userData.position;
+        
+        console.log(`👤 User already joined at position: ${userData.position}`);
+    }
+
+    // Initialize page
+    async function initializePage() {
+        try {
+            // Get REAL global count from Firebase
+            currentCount = await getGlobalCount();
+            counterNumber.textContent = currentCount;
+            
+            // Check if current user already joined
+            if (hasUserJoined()) {
+                showAlreadyJoined();
+            } else {
+                form.style.display = 'block';
+                userStatus.style.display = 'none';
+                successMsg.style.display = 'none';
+            }
+            
+            console.log("🚀 Z3 Waitlist LIVE with Global Counter!");
+            console.log("📊 Current global count:", currentCount);
+            
+        } catch (error) {
+            console.error("Error initializing:", error);
+            // Fallback to local storage
+            currentCount = parseInt(localStorage.getItem('z3_global_count') || '0');
+            counterNumber.textContent = currentCount;
+        }
+    }
+
+    // Form submission
+    form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        
+        const email = emailInput.value.trim();
+        const name = nameInput.value.trim();
+        
+        // Validate inputs
+        let hasError = false;
+        
+        if (!isValidName(name)) {
+            nameInput.classList.add("error");
+            nameError.style.display = "block";
+            hasError = true;
+        } else {
+            nameInput.classList.remove("error");
+            nameError.style.display = "none";
+        }
+        
+        if (!isValidEmail(email)) {
+            emailInput.classList.add("error");
+            emailError.style.display = "block";
+            hasError = true;
+        } else {
+            emailInput.classList.remove("error");
+            emailError.style.display = "none";
+        }
+        
+        if (hasError) return;
+        
+        if (hasUserJoined()) {
+            showAlreadyJoined();
+            return;
+        }
+        
+        // Show loading state
+        submitBtn.disabled = true;
+        btnText.textContent = "Joining...";
+        btnLoading.style.display = "block";
+        
+        try {
+            // Submit to Formspree
+            const formData = new FormData(form);
+            const formResponse = await fetch(form.action, {
+                method: "POST",
+                body: formData,
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+            
+            if (formResponse.ok) {
+                // Update GLOBAL counter
+                const newGlobalCount = await incrementGlobalCount();
+                currentCount = newGlobalCount;
+                
+                // Update display
+                counterNumber.textContent = currentCount;
+                counterNumber.classList.add('counter-increasing');
+                setTimeout(() => {
+                    counterNumber.classList.remove('counter-increasing');
+                }, 600);
+                
+                // Mark user as joined
+                localStorage.setItem('z3_user_joined', 'true');
+                localStorage.setItem('z3_user_data', JSON.stringify({
+                    name: name,
+                    email: email,
+                    position: newGlobalCount,
+                    joinedAt: new Date().toISOString()
+                }));
+                
+                // Show success message
+                userName.textContent = name;
+                userPosition.textContent = newGlobalCount;
+                successMsg.style.display = "block";
+                form.style.display = "none";
+                userStatus.style.display = "none";
+                
+                console.log("✅ User joined successfully!");
+                console.log("📊 New global count:", currentCount);
+                
+            } else {
+                throw new Error("Form submission failed");
+            }
+            
+        } catch (error) {
+            console.error("❌ Error:", error);
+            showToast("Something went wrong. Please try again!", "error");
+        } finally {
+            submitBtn.disabled = false;
+            btnText.textContent = "Join Waitlist";
+            btnLoading.style.display = "none";
+        }
+    });
+
+    // Real-time validation
+    nameInput.addEventListener("input", function() {
+        if (isValidName(this.value.trim())) {
+            this.classList.remove("error");
+            nameError.style.display = "none";
+        }
+    });
+
+    emailInput.addEventListener("input", function() {
+        if (isValidEmail(this.value.trim())) {
+            this.classList.remove("error");
+            emailError.style.display = "none";
+        }
+    });
+
+    // Interactive features
+    document.querySelectorAll('.feature').forEach(feature => {
+        feature.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-3px)';
+        });
+        
+        feature.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Initialize the page when loaded
+    window.addEventListener('load', initializePage);
+</script>
+</body>
+</html>
